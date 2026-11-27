@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Nota Certa: calcule sua média, planeje suas próximas avaliações e acompanhe seu desempenho.">
+  <meta name="theme-color" content="#f6f3ed">
+  <title>Nota Certa | Calculadora de Notas</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Nota Certa - início">
+      <span class="brand-mark">N</span>
+      <span>nota<span class="brand-light">certa</span></span>
+    </a>
+    <nav aria-label="Navegação principal">
+      <a href="#calculadora">Calculadora</a>
+      <a href="#historico">Histórico</a>
+      <a href="#sobre">Sobre</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">FERRAMENTA GRATUITA PARA ESTUDANTES</span>
+        <h1>Suas notas sob controle.<br><em>Seus objetivos mais perto.</em></h1>
+        <p>Descubra sua média, veja quanto falta para alcançar sua meta e organize seu desempenho em poucos segundos.</p>
+        <a class="primary-link" href="#calculadora">Calcular minha média <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="paper-card">
+          <div class="paper-top"><span>MEU DESEMPENHO</span><span class="tiny-dot"></span></div>
+          <div class="paper-score">8,5<span>/10</span></div>
+          <div class="score-line"><span></span></div>
+          <div class="paper-foot"><span>Bom trabalho!</span><span>✦</span></div>
+        </div>
+        <div class="floating-note">✎ &nbsp; Planeje. Calcule. Conquiste.</div>
+      </div>
+    </section>
+
+    <section class="calculator-section" id="calculadora">
+      <div class="section-heading">
+        <span class="eyebrow">01 — SUA CALCULADORA</span>
+        <h2>Vamos fazer as contas?</h2>
+        <p>Informe suas notas e escolha a média que deseja alcançar.</p>
+      </div>
+
+      <div class="calculator-grid">
+        <form class="calculator-card" id="grade-form">
+          <div class="card-heading">
+            <div><span class="step-number">01</span><h3>Dados das avaliações</h3></div>
+            <span class="scale-label">Notas de 0 a 10</span>
+          </div>
+          <div class="fields-grid">
+            <label class="field">
+              <span>Nome da disciplina</span>
+              <input id="subject" type="text" maxlength="45" placeholder="Ex.: Programação Web" required>
+            </label>
+            <label class="field">
+              <span>Média desejada</span>
+              <input id="target" type="number" min="0" max="10" step="0.1" value="7" required>
+            </label>
+            <label class="field">
+              <span>Nota da avaliação 1</span>
+              <input id="grade1" type="number" min="0" max="10" step="0.1" placeholder="Ainda não tenho">
+            </label>
+            <label class="field">
+              <span>Nota da avaliação 2</span>
+              <input id="grade2" type="number" min="0" max="10" step="0.1" placeholder="Ainda não tenho">
+            </label>
+            <label class="field">
+              <span>Nota da avaliação 3</span>
+              <input id="grade3" type="number" min="0" max="10" step="0.1" placeholder="Ainda não tenho">
+            </label>
+          </div>
+          <p class="helper">As três avaliações têm o mesmo peso. Deixe em branco as notas que ainda não recebeu.</p>
+          <div class="form-actions">
+            <button class="button button-primary" type="submit">Calcular resultado <span>→</span></button>
+            <button class="button button-quiet" type="reset">Limpar</button>
+          </div>
+          <p class="form-error" id="form-error" role="alert" aria-live="polite"></p>
+        </form>
+
+        <aside class="result-card" aria-live="polite">
+          <div class="result-top"><span class="step-number">02</span><span class="result-label">SEU RESULTADO</span></div>
+          <div id="empty-result" class="empty-result">
+            <div class="empty-icon">✳</div>
+            <h3>Seu resultado aparece aqui</h3>
+            <p>Preencha as notas ao lado para visualizar sua média e o que falta para atingir sua meta.</p>
+          </div>
+          <div id="calculated-result" class="calculated-result" hidden>
+            <p class="result-subject" id="result-subject">Disciplina</p>
+            <div class="big-average" id="average">—</div>
+            <p class="average-caption">MÉDIA DAS NOTAS INFORMADAS</p>
+            <div class="progress-track"><span id="progress-fill"></span></div>
+            <p class="result-message" id="result-message"></p>
+            <div class="result-detail">
+              <div><span>Meta desejada</span><strong id="result-target">7,0</strong></div>
+              <div><span>Notas lançadas</span><strong id="grades-count">0 de 3</strong></div>
+              <div><span>Necessário nas restantes</span><strong id="needed-average">—</strong></div>
+            </div>
+            <div class="result-actions">
+              <button type="button" class="button button-light" id="copy-result">Copiar resultado</button>
+              <button type="button" class="button button-outline-light" id="share-result">Compartilhar</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="history-section" id="historico">
+      <div class="section-heading history-heading">
+        <div><span class="eyebrow">02 — ACOMPANHAMENTO</span><h2>Seu histórico</h2><p>Seus últimos cálculos ficam salvos neste navegador.</p></div>
+        <button class="button button-quiet" id="clear-history" type="button">Limpar histórico</button>
+      </div>
+      <div id="history-list" class="history-list">
+        <div class="history-empty">Ainda não há cálculos salvos. Faça seu primeiro cálculo!</div>
+      </div>
+    </section>
+
+    <section class="about-section" id="sobre">
+      <div class="about-photo">
+        <img src="assets/minha-foto.jpg" alt="Fotografia da estudante responsável pelo projeto" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+        <div class="photo-placeholder" style="display:none"><span>ADICIONE<br>SUA FOTO</span></div>
+      </div>
+      <div class="about-copy">
+        <span class="eyebrow">03 — SOBRE O PROJETO</span>
+        <h2>Uma ajudinha para sua rotina acadêmica.</h2>
+        <p>Olá! Sou estudante de Engenharia de Software e desenvolvi o Nota Certa para tornar o acompanhamento das notas mais simples e acessível.</p>
+        <p>A ferramenta funciona diretamente no navegador, sem precisar criar uma conta. Os cálculos e o histórico ficam no próprio dispositivo.</p>
+        <a class="text-link" href="https://gabrill08.github.io/Site-Pessoal/" target="_blank" rel="noopener noreferrer">Conheça meu site pessoal ↗</a>
+        <p class="photo-tip">Para colocar sua foto, adicione uma imagem chamada <strong>minha-foto.jpg</strong> na pasta <strong>assets</strong>.</p>
+      </div>
+    </section>
+
+    <section class="how-section">
+      <span class="eyebrow">04 — COMO FUNCIONA</span>
+      <div class="how-grid">
+        <article><span>01</span><h3>Informe suas notas</h3><p>Digite as notas que já recebeu e deixe em branco as avaliações futuras.</p></article>
+        <article><span>02</span><h3>Defina sua meta</h3><p>Escolha a média que deseja alcançar na disciplina.</p></article>
+        <article><span>03</span><h3>Veja o resultado</h3><p>Acompanhe sua média atual e a média necessária nas avaliações restantes.</p></article>
+      </div>
+      <p class="disclaimer">Importante: o cálculo considera três avaliações com o mesmo peso. Confirme os critérios de média e aprovação com sua instituição de ensino.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="brand footer-brand" href="#"><span class="brand-mark">N</span><span>nota<span class="brand-light">certa</span></span></a>
+    <p>Feito para ajudar estudantes a acompanharem sua jornada.</p>
+    <a href="https://gabrill08.github.io/Site-Pessoal/" target="_blank" rel="noopener noreferrer">Meu site pessoal ↗</a>
+    <small>© <span id="year"></span> Nota Certa. Projeto acadêmico.</small>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
